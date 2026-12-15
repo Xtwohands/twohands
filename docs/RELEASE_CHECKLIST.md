@@ -36,7 +36,7 @@ These requirements work with an OCI/container host or a managed Linux server usi
 
 ## Production release on Render
 
-The checked-in `render.yaml` targets `https://twohands.tech`, one API instance, and manual deployment (`autoDeployTrigger: off`). Its attached disk makes replacement stop the old instance before starting the new one. Keep these settings while runtime ownership is exclusive; do not enable overlapping instances to work around a failed lock acquisition.
+The checked-in `render.yaml` targets `https://thirdstack.dev`, one API instance, and manual deployment (`autoDeployTrigger: off`). Its attached disk makes replacement stop the old instance before starting the new one. Keep these settings while runtime ownership is exclusive; do not enable overlapping instances to work around a failed lock acquisition.
 
 1. Select and record the exact commit/image revision. Compare it with GitHub `main` and the deployed Render revision; a local branch or a feature branch is not proof that production has that code. Require the selected revision's CI, `npm run check`, appropriate browser checks, and separate disposable PostgreSQL coverage. Test every pending migration and the needed account flows against the independent development project first.
 2. Arrange a maintenance window. Confirm the backup owner, a recoverable backup, a compatible previous release, and the recovery procedure below. If using this repository's offline application backup command, stop the API before taking that backup. Do not copy production records into development as a test setup.
@@ -47,14 +47,14 @@ The checked-in `render.yaml` targets `https://twohands.tech`, one API instance, 
    # DATABASE_URL and other private production settings are injected by the host.
    # These nonsecret values must match the intended production environment.
    STORAGE_BACKEND=postgres \
-     PUBLIC_APP_URL=https://twohands.tech \
-     PRODUCTION_MIGRATION_CONFIRM=twohands.tech \
+     PUBLIC_APP_URL=https://thirdstack.dev \
+     PRODUCTION_MIGRATION_CONFIRM=thirdstack.dev \
      npm run db:migrate:production
    ```
 
    The wrapper requires the intended production database/Auth project and explicit confirmation, loads no environment file, and runs the application's migration ledger/checksum checks. A held runtime lock or migration failure stops the release. Do not put this command in an ordinary pre-deploy step that runs while the old API still owns the database. Development startup never applies production migrations.
 
-5. Start the exact selected release with the production environment. Require `https://twohands.tech/healthz` to return `200`, check private endpoints reject anonymous access, then verify intended signed-in account/company/admin paths. Preserve provider spending boundaries; a health check makes no provider calls and is not proof of vendor health, email delivery, or Auth redirects.
+5. Start the exact selected release with the production environment. Require `https://thirdstack.dev/healthz` to return `200`, check private endpoints reject anonymous access, then verify intended signed-in account/company/admin paths. Preserve provider spending boundaries; a health check makes no provider calls and is not proof of vendor health, email delivery, or Auth redirects.
 6. Record the deployed revision, migration result, checks, and any observed interruption. If migration fails, investigate before starting incompatible code. Use the verified compatible-image or fresh-destination recovery procedure below; do not edit migration history or invent reverse SQL.
 
 The migration process and production API must not overlap. `npm run db:migrate:production` does not stop Render, deploy code, or start the API; the operator owns those explicit steps. This procedure is a release contract, not evidence that a release has occurred.

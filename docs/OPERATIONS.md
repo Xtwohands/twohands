@@ -12,7 +12,7 @@ PostgreSQL resolves personal data from the verified account. Operators on the `S
 
 PostgreSQL additionally requires an explicit [operator workspace allowance](WORKSPACE_ALLOWANCES.md) before provider admission. The admin **Tool access** page changes or pauses that lifetime estimate cap with an audit reason; customer keys, new sessions, and test deposits cannot grant it. Missing grants deny execution. Pausing preserves incurred and reserved estimates; already admitted calls settle conservatively.
 
-The [hosted rollout checkpoint](SUPABASE_ROLLOUT.md) preserves applied-schema, import, and historical validation evidence. The live app is now hosted at [twohands.tech](https://twohands.tech); the checkpoint distinguishes its current public health check from unverified deployment revision and account/email journeys.
+The [hosted rollout checkpoint](SUPABASE_ROLLOUT.md) preserves applied-schema, import, and historical validation evidence. The live app is now hosted at [thirdstack.dev](https://thirdstack.dev); the checkpoint distinguishes its current public health check from unverified deployment revision and account/email journeys.
 
 Development uses only `.env.development.local` and a dedicated Supabase project through the [development launcher](DEVELOPMENT.md). Production secrets remain in the hosting environment. A local browser address or a different API port does not isolate a shared database.
 

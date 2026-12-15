@@ -18,7 +18,7 @@ Connect coding agents through browser sign-in, or integrate a product backend wi
 
 ## Run locally
 
-Requires Node.js 24.5+ and npm. Use a **separate development Supabase project** for PostgreSQL and Auth. The live website at [twohands.tech](https://twohands.tech) owns the production database; a second API server must not use it.
+Requires Node.js 24.5+ and npm. Use a **separate development Supabase project** for PostgreSQL and Auth. The live website at [thirdstack.dev](https://thirdstack.dev) owns the production database; a second API server must not use it.
 
 ```bash
 npm ci

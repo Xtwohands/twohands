@@ -67,11 +67,11 @@ Follow the existing [Render release procedure](RELEASE_CHECKLIST.md#production-r
 
 In the **production Supabase project**:
 
-1. Confirm Auth Site URL is `https://twohands.tech`.
+1. Confirm Auth Site URL is `https://thirdstack.dev`.
 2. Enable OAuth server and configure authorization path `/oauth/consent`.
 3. Enable dynamic registration for compatible MCP clients, or pre-register the intended clients and supply their client configuration. Registration alone grants no user/account access.
 4. Configure the custom access token hook as `pg-functions://postgres/octolab/two_hands_mcp_token_hook`. Compose with any pre-existing hook; do not silently replace it. This hook must be installed and enabled before enabling MCP OAuth in the runtime.
-5. Set Render `MCP_OAUTH_ENABLED=true` with `PUBLIC_APP_URL=https://twohands.tech` and restart the selected release. Keep one API instance and the existing ownership lock.
+5. Set Render `MCP_OAUTH_ENABLED=true` with `PUBLIC_APP_URL=https://thirdstack.dev` and restart the selected release. Keep one API instance and the existing ownership lock.
 6. Check discovery, missing-token challenges, actual client login/Allow/Cancel, token refresh, and disconnect. Existing API keys should still work. A discovery or health response is not proof of a completed authorization or paid provider access.
 
 Account-to-agent consent is a one-time connection decision. Ordinary research sessions remain automatically authorized by backend policy; consumers do not approve research budgets or individual Two Hands sessions.

@@ -152,7 +152,7 @@ Migration `20261118120000_stripe_live_wallet.sql`. It adds columns, constraints 
 1. Stop the API, then apply `20261118120000_stripe_live_wallet.sql` with `npm run db:migrate` from the built image ([release checklist](RELEASE_CHECKLIST.md)). Migrations up to and including `20261117120000_wallet_enforcement.sql` and `20261117130000_account_types.sql` are already applied and must not be edited.
 2. Merge and deploy with `STRIPE_LIVE_ENABLED=false` and `TWO_HANDS_UNUSED_REFUNDS=false`. Behaviour is unchanged: every existing row is a sandbox row and the pilot account keeps its sandbox balance.
 3. Re-run the sandbox drill from [wallet enforcement](WALLET_ENFORCEMENT.md) once to confirm nothing regressed.
-4. The owner activates the live Stripe account and creates a live webhook endpoint at `https://twohands.tech/api/webhooks/stripe/live`, subscribed to exactly these events:
+4. The owner activates the live Stripe account and creates a live webhook endpoint at `https://thirdstack.dev/api/webhooks/stripe/live`, subscribed to exactly these events:
    - `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
    - `payment_intent.succeeded`, `payment_intent.payment_failed`, `payment_intent.canceled`
    - `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`
