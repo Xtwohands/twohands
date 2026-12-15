@@ -2,7 +2,7 @@
 
 As of 2026-11-17, the development project has all 16 application migrations and MCP OAuth enabled. The app supports browser sign-in for coding agents and server-side API keys for product integrations. See [OAuth setup and verification](MCP_OAUTH.md). The dated provisioning record below preserves the earlier 14-migration checkpoint.
 
-The production app runs at [twohands.tech](https://twohands.tech). Development must use a separate Supabase project for both PostgreSQL and Auth. One API server owns each database through the existing runtime lock; separate projects let local and production run simultaneously.
+The production app runs at [thirdstack.dev](https://thirdstack.dev). Development must use a separate Supabase project for both PostgreSQL and Auth. One API server owns each database through the existing runtime lock; separate projects let local and production run simultaneously.
 
 This checkout was configured on 2026-11-15 with the separate **Two Hands development** project and all 14 application migrations. Its private settings are in `.env.development.local`; run `npm run dev` and open `http://127.0.0.1:5175` (API port 3009). Create a new development account: this project has its own Auth users and empty application history. Email delivery and a complete signup/login journey have not yet been verified. Provider spending and both payment methods remain disabled by the development settings.
 

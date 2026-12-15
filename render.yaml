@@ -1,4 +1,6 @@
-# Render blueprint for the hosted octolab server at https://twohands.tech.
+# Render blueprint for the hosted octolab server at https://thirdstack.dev.
+# The earlier domain, twohands.tech, stays attached so existing links and
+# connections keep working.
 #
 # One always-on container built from the Dockerfile, using the hosted Supabase
 # project for PostgreSQL and Auth. Values marked `sync: false` are entered in
@@ -29,6 +31,8 @@ services:
       mountPath: /var/octolab
       sizeGB: 1
     domains:
+      - thirdstack.dev
+      - www.thirdstack.dev
       - twohands.tech
       - www.twohands.tech
     envVars:
@@ -37,7 +41,7 @@ services:
       - key: STORAGE_BACKEND
         value: postgres
       - key: PUBLIC_APP_URL
-        value: https://twohands.tech
+        value: https://thirdstack.dev
       # Supabase's public root CA, added as a secret file named supabase-ca.crt.
       - key: NODE_EXTRA_CA_CERTS
         value: /etc/secrets/supabase-ca.crt

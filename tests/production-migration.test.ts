@@ -42,8 +42,8 @@ async function invoke(overrides: Record<string, string | undefined> = {}) {
       cwd: directory,
       env: {
         PATH: process.env.PATH,
-        PRODUCTION_MIGRATION_CONFIRM: "twohands.tech",
-        PUBLIC_APP_URL: "https://twohands.tech",
+        PRODUCTION_MIGRATION_CONFIRM: "thirdstack.dev",
+        PUBLIC_APP_URL: "https://thirdstack.dev",
         STORAGE_BACKEND: "postgres",
         DATABASE_URL: database,
         SUPABASE_URL: `https://${project}.supabase.co`,
@@ -66,7 +66,7 @@ async function expectRejected(overrides: Record<string, string | undefined>) {
 it("requires an explicit production target and never loads a local dotenv file", async () => {
   await writeFile(
     join(directory, ".env"),
-    `PRODUCTION_MIGRATION_CONFIRM=twohands.tech\nPUBLIC_APP_URL=https://twohands.tech\nSTORAGE_BACKEND=postgres\nDATABASE_URL=${database}\nSUPABASE_URL=https://${project}.supabase.co\n`,
+    `PRODUCTION_MIGRATION_CONFIRM=thirdstack.dev\nPUBLIC_APP_URL=https://thirdstack.dev\nSTORAGE_BACKEND=postgres\nDATABASE_URL=${database}\nSUPABASE_URL=https://${project}.supabase.co\n`,
   );
   await expectRejected({ PRODUCTION_MIGRATION_CONFIRM: undefined });
   await expectRejected({ PUBLIC_APP_URL: "http://127.0.0.1:5175" });

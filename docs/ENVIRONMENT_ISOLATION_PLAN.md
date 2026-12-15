@@ -4,7 +4,7 @@ Requested on 2026-11-15. This plan covers local startup, development infrastruct
 
 ## Starting point
 
-- Render serves `https://twohands.tech` with one PostgreSQL runtime owner. Its `/healthz` endpoint passed during investigation; the exact deployed revision has not been verified.
+- Render serves `https://thirdstack.dev` (`https://twohands.tech` at the time of the investigation) with one PostgreSQL runtime owner. Its `/healthz` endpoint passed on the earlier domain during investigation; the exact deployed revision has not been verified.
 - The checkout's existing ignored `.env` selects that same Supabase database and Auth project. It must not supply local development settings.
 - Local `main` contains the connector migration that is absent from the shared database. Production must receive it only as part of a deliberate release of the matching code.
 - The runtime ownership lock protects recovery, accounting, and in-flight calls. Keep its implementation and name unchanged.

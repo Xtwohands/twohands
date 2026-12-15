@@ -209,7 +209,7 @@ describe("isolated development environment", () => {
     ["public host", { HOST: "0.0.0.0" }, "HOST must remain"],
     [
       "production app origin",
-      { PUBLIC_APP_URL: "https://twohands.tech" },
+      { PUBLIC_APP_URL: "https://thirdstack.dev" },
       "PUBLIC_APP_URL must be",
     ],
   ])(

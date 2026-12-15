@@ -23,7 +23,7 @@ if (
   process.env.STORAGE_BACKEND !== "postgres"
 )
   fail(
-    "Production migration requires PRODUCTION_MIGRATION_CONFIRM=twohands.tech, PUBLIC_APP_URL=https://twohands.tech and STORAGE_BACKEND=postgres in the explicitly supplied environment.",
+    "Production migration requires PRODUCTION_MIGRATION_CONFIRM=thirdstack.dev, PUBLIC_APP_URL=https://thirdstack.dev and STORAGE_BACKEND=postgres in the explicitly supplied environment.",
   );
 
 let database, auth, databaseUser;
